@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Defocus</title>
-  <meta name="description" content="Defocus Privacy Policy. Learn how Defocus keeps your app blocks, urge logs, and partner keys locally on your device.">
+  <meta name="description" content="Defocus Privacy Policy. Learn what Defocus keeps on your device, and what the services behind purchases, updates, ads, and usage counts receive.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="font.css">
   <link rel="stylesheet" href="styles.css">
@@ -31,7 +31,7 @@
     </div>
 
     <div class="doc-summary">
-      <p><strong>Short version:</strong> Defocus is built local-first. Your blocked apps, schedules, urge logs, step-earned passes, and accountability partner keys are stored only on your device. Nothing you do in other apps leaves your phone.</p>
+      <p><strong>Short version:</strong> Defocus is built local-first. Your blocked apps and websites, schedules, places, steps, stats, urge logs, and accountability partner keys are stored only on your device. Nothing you do in other apps leaves your phone. Four services we use do receive some data: RevenueCat for purchases, Expo for app updates, Google for ads if you don't have Pro, and PostHog for anonymous usage counts if you allow them. <a href="#services">Section 4</a> lists what each one receives.</p>
     </div>
 
     <div class="doc-body">
@@ -40,12 +40,12 @@
         Defocus does not require you to create an account, sign in with an email address, or upload your usage habits to a remote server. All rules, schedules, daily limits, urge reflections, and milestones are stored locally in on-device storage (SQLite).
       </p>
       <p>
-        Defocus also disables advertising ID collection (<code>com.google.android.gms.permission.AD_ID</code> is blocked) and does not use third-party ad networks or cross-app tracking SDKs.
+        Defocus does not use your phone's advertising ID. On Android, the permission for it is blocked. On iPhone, Defocus never asks to track you across other companies' apps and websites. The free plan shows small ads from Google that are not based on your interests. Section 4 explains what Google receives for them.
       </p>
 
       <h2>2. Device Permissions We Request and Why</h2>
       <p>
-        Defocus only asks for system permissions needed to block distracting apps or power optional unlock methods you turn on. None of the data accessed by these permissions is transmitted to Defocus servers.
+        Defocus only asks for system permissions needed to block distracting apps or power optional features you turn on. What Defocus reads through these permissions stays on your phone. It is not sent to us or to any of the services in section 4.
       </p>
 
       <div class="doc-table-wrap">
@@ -66,7 +66,17 @@
             <tr>
               <td><strong>Usage Access &amp; Display Over Other Apps</strong></td>
               <td>Android</td>
-              <td>Detects when a blocked app or short-form feed is opened and displays the Defocus shield screen on top of it.</td>
+              <td>Detects when a blocked app is opened and displays the Defocus shield screen on top of it.</td>
+            </tr>
+            <tr>
+              <td><strong>Accessibility access</strong></td>
+              <td>Android (Optional)</td>
+              <td>Used only if you block a feed, such as Reels or Shorts, or a website. It lets Defocus see when that feed or website is open, and close it.</td>
+            </tr>
+            <tr>
+              <td><strong>Unrestricted battery use</strong></td>
+              <td>Android (Optional)</td>
+              <td>Keeps your phone from stopping Defocus in the background, so your blocks stay on.</td>
             </tr>
             <tr>
               <td><strong>HealthKit / Health Connect (Steps)</strong></td>
@@ -76,17 +86,17 @@
             <tr>
               <td><strong>Location</strong></td>
               <td>iOS &amp; Android (Optional)</td>
-              <td>Powers place-based rules (for example, blocking distracting apps while you are at work or school).</td>
+              <td>Starts and ends blocks at the places you save, such as work or school, even when the app is closed or not in use. On Android it also lets Defocus see the name of your Wi-Fi network, for blocks that follow a network.</td>
             </tr>
             <tr>
               <td><strong>Camera</strong></td>
               <td>iOS &amp; Android (Optional)</td>
-              <td>Used only when you scan QR codes to copy blocks offline between devices.</td>
+              <td>Used only when you scan a QR code or barcode, to copy blocks between devices or to open a block, and when you choose "Take a photo" as an unlock task. The photo stays on your phone and is deleted right after.</td>
             </tr>
             <tr>
               <td><strong>NFC</strong></td>
               <td>iOS &amp; Android (Optional)</td>
-              <td>Lets you tap a physical NFC tag to start or unlock a focus rule.</td>
+              <td>Lets you tap a physical NFC tag to open a block.</td>
             </tr>
             <tr>
               <td><strong>Notifications &amp; Live Activities</strong></td>
@@ -103,29 +113,76 @@
         <li><strong>QR Code Transfer:</strong> Copying blocks between iPhone, iPad, and Android happens entirely offline by displaying and scanning looping QR codes on screen.</li>
       </ul>
 
-      <h2>4. In-App Purchases &amp; Subscriptions</h2>
+      <h2 id="services">4. Services That Receive Some Data</h2>
+      <p>
+        We have no server of our own that collects your data. Defocus uses four outside services. None of them receives your name, your email address, the apps or websites you block, your screen time, your steps, your places, or your stats. Like any service on the internet, they see your IP address when your phone connects to them.
+      </p>
+
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>When</th>
+              <th>What it receives and why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>RevenueCat</strong><br><a href="https://www.revenuecat.com/privacy">Privacy policy</a></td>
+              <td>When you use the app</td>
+              <td>A random ID, details of your phone such as its model, language, and country, and what you buy in Defocus. It checks your purchases, turns on Pro, and shows us sales totals.</td>
+            </tr>
+            <tr>
+              <td><strong>Expo</strong><br><a href="https://expo.dev/privacy">Privacy policy</a></td>
+              <td>When the app checks for an update</td>
+              <td>A random ID and your version of Defocus, so it can send the right update.</td>
+            </tr>
+            <tr>
+              <td><strong>Google AdMob</strong><br><a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a></td>
+              <td>Only without Pro</td>
+              <td>Your IP address, which shows roughly where you are, details of your phone, IDs for this phone and this app (not your advertising ID), how you use the app and its ads, and crash and performance reports. Google uses this to show and measure ads and to prevent fraud.</td>
+            </tr>
+            <tr>
+              <td><strong>PostHog</strong><br><a href="https://posthog.com/privacy">Privacy policy</a></td>
+              <td>Only if you allow it</td>
+              <td>That Defocus was opened (at most once a day), which setup steps you finished, the type of a new block (for example, a schedule or a daily limit), and whether you saw, started, or restored a plan. With it come a random ID, the app's language and version, and your phone's system version. PostHog is set not to keep your IP address. The counts help us see what to improve.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li><strong>Ads:</strong> People without Pro see one small Google ad at the end of the Home and Stats screens. There are no ads on block screens. In the European Economic Area, the UK, and Switzerland, Google's consent form appears before any ad. There, and in US states with privacy laws, you can change your choice or opt out of the sale or sharing of your data under <em>Settings &rarr; Ad choices</em>. With Pro, Defocus doesn't load ads.</li>
+        <li><strong>Usage counts:</strong> Defocus asks you first, and sends nothing to PostHog before you say yes. You can turn this off at any time under <em>Settings &rarr; Privacy &amp; Data</em>. That also removes the random ID from your phone.</li>
+      </ul>
+
+      <h2>5. In-App Purchases &amp; Subscriptions</h2>
       <p>
         If you choose to purchase a paid plan or subscription, payment processing and billing are handled directly by the Apple App Store or Google Play Store (and subscription receipt validation via RevenueCat). Defocus does not receive or store your credit card number or billing address.
       </p>
 
-      <h2>5. Data Retention &amp; Deletion</h2>
+      <h2 id="delete-data">6. Data Retention &amp; Deletion</h2>
       <p>
-        Because your data lives only on your phone, you are in full control of it. You can delete individual blocks, clear history inside Defocus, export a local backup file, or uninstall the app to remove all local app data from your device. On Android, automatic cloud backup is disabled (<code>allowBackup: false</code>).
+        Your blocks, history, and settings live only on your phone, so you are in full control of them. You can delete individual blocks, save a backup file, or tap <em>Settings &rarr; Delete all data</em> to remove everything Defocus stored on your phone. Defocus keeps this data out of iCloud and Google backups.
+      </p>
+      <p>
+        The services in section 4 keep what they receive for as long as their own policies say. To have it deleted, email us at <a href="mailto:sahadeep125@gmail.com">sahadeep125@gmail.com</a>. We have no account or name to find you by, so for a purchase, please include the order number from your Apple or Google receipt. Your purchase history with Apple or Google stays with them.
       </p>
 
-      <h2>6. Children's Privacy</h2>
+      <h2>7. Children's Privacy</h2>
       <p>
-        Defocus does not knowingly collect personal information from children. Because the app does not collect personal profiles or usage analytics on any server, no personal data is gathered from users of any age.
+        Defocus is not made for children, and we do not knowingly collect personal information from them. Ads in Defocus are limited to content rated for all ages. If you think a child has sent us personal information, email us and we will delete it.
       </p>
 
-      <h2>7. Changes to This Policy</h2>
+      <h2>8. Changes to This Policy</h2>
       <p>
         If we update this Privacy Policy to reflect new features or legal requirements, we will update the effective date at the top of this page.
       </p>
 
-      <h2>8. Contact Us</h2>
+      <h2>9. Contact Us</h2>
       <p>
-        If you have questions about this Privacy Policy or how Defocus handles data on your device, contact us at <a href="mailto:support@defocus.app">support@defocus.app</a> or visit our <a href="support.html">Support Center</a>.
+        If you have questions about this Privacy Policy or how Defocus handles data on your device, contact us at <a href="mailto:sahadeep125@gmail.com">sahadeep125@gmail.com</a> or visit our <a href="support.html">Support Center</a>.
       </p>
     </div>
   </main>
