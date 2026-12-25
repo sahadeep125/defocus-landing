@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Defocus</title>
+  <meta name="description" content="Defocus Privacy Policy. Learn how Defocus keeps your app blocks, urge logs, and partner keys locally on your device.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav aria-label="Primary">
+      <a href="index.html" rel="home" class="brand-mark">
+        <img src="assets/icon.png" alt="" width="32" height="32">
+        <span>Defocus</span>
+      </a>
+      <a href="index.html#features">Features</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <main class="doc-shell">
+    <div class="doc-header">
+      <h1>Privacy Policy</h1>
+      <p class="doc-meta">Effective date: December 25, 2026 &middot; App: Defocus (iOS &amp; Android)</p>
+    </div>
+
+    <div class="doc-summary">
+      <p><strong>Short version:</strong> Defocus is built local-first. Your blocked apps, schedules, urge logs, step-earned passes, and accountability partner keys are stored only on your device. Nothing you do in other apps leaves your phone.</p>
+    </div>
+
+    <div class="doc-body">
+      <h2>1. No Account, No Cloud Database</h2>
+      <p>
+        Defocus does not require you to create an account, sign in with an email address, or upload your usage habits to a remote server. All rules, schedules, daily limits, urge reflections, and milestones are stored locally in on-device storage (SQLite).
+      </p>
+      <p>
+        Defocus also disables advertising ID collection (<code>com.google.android.gms.permission.AD_ID</code> is blocked) and does not use third-party ad networks or cross-app tracking SDKs.
+      </p>
+
+      <h2>2. Device Permissions We Request and Why</h2>
+      <p>
+        Defocus only asks for system permissions needed to block distracting apps or power optional unlock methods you turn on. None of the data accessed by these permissions is transmitted to Defocus servers.
+      </p>
+
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Permission / API</th>
+              <th>Platform</th>
+              <th>Purpose in Defocus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Screen Time / Family Controls</strong></td>
+              <td>iOS</td>
+              <td>Lets Defocus shield the apps, categories, and websites you select. App selections stay inside Apple's system framework.</td>
+            </tr>
+            <tr>
+              <td><strong>Usage Access &amp; Display Over Other Apps</strong></td>
+              <td>Android</td>
+              <td>Detects when a blocked app or short-form feed is opened and displays the Defocus shield screen on top of it.</td>
+            </tr>
+            <tr>
+              <td><strong>HealthKit / Health Connect (Steps)</strong></td>
+              <td>iOS &amp; Android (Optional)</td>
+              <td>Reads your daily step count locally so you can unlock earned screen time by walking.</td>
+            </tr>
+            <tr>
+              <td><strong>Location</strong></td>
+              <td>iOS &amp; Android (Optional)</td>
+              <td>Powers place-based rules (for example, blocking distracting apps while you are at work or school).</td>
+            </tr>
+            <tr>
+              <td><strong>Camera</strong></td>
+              <td>iOS &amp; Android (Optional)</td>
+              <td>Used only when you scan QR codes to copy blocks offline between devices.</td>
+            </tr>
+            <tr>
+              <td><strong>NFC</strong></td>
+              <td>iOS &amp; Android (Optional)</td>
+              <td>Lets you tap a physical NFC tag to start or unlock a focus rule.</td>
+            </tr>
+            <tr>
+              <td><strong>Notifications &amp; Live Activities</strong></td>
+              <td>iOS &amp; Android (Optional)</td>
+              <td>Shows focus session timers, break reminders, and schedule alerts on your device.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Accountability Partner &amp; Offline QR Transfer</h2>
+      <ul>
+        <li><strong>Accountability Partner:</strong> When you pair with a partner, both phones exchange public keys through a messaging app of your choice and derive a shared secret locally using X25519. Defocus operates no relay server. When you ask for an unlock code, your partner sees only a 6-digit request number—never your blocked apps, rule names, or usage history.</li>
+        <li><strong>QR Code Transfer:</strong> Copying blocks between iPhone, iPad, and Android happens entirely offline by displaying and scanning looping QR codes on screen.</li>
+      </ul>
+
+      <h2>4. In-App Purchases &amp; Subscriptions</h2>
+      <p>
+        If you choose to purchase a paid plan or subscription, payment processing and billing are handled directly by the Apple App Store or Google Play Store (and subscription receipt validation via RevenueCat). Defocus does not receive or store your credit card number or billing address.
+      </p>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        Because your data lives only on your phone, you are in full control of it. You can delete individual blocks, clear history inside Defocus, export a local backup file, or uninstall the app to remove all local app data from your device. On Android, automatic cloud backup is disabled (<code>allowBackup: false</code>).
+      </p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>
+        Defocus does not knowingly collect personal information from children. Because the app does not collect personal profiles or usage analytics on any server, no personal data is gathered from users of any age.
+      </p>
+
+      <h2>7. Changes to This Policy</h2>
+      <p>
+        If we update this Privacy Policy to reflect new features or legal requirements, we will update the effective date at the top of this page.
+      </p>
+
+      <h2>8. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy or how Defocus handles data on your device, contact us at <a href="mailto:support@defocus.app">support@defocus.app</a> or visit our <a href="support.html">Support Center</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Defocus. Local-first app blocker for iOS and Android.</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="privacy.html" aria-current="page">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

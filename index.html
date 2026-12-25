@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Defocus — Block distracting apps and reclaim your focus</title>
+  <meta name="description" content="Defocus helps you stay focused on iOS and Android by blocking social media feeds, shopping apps, games, and distracting websites—with all data kept on your device.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="menu.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <main>
+    <!-- 1. Opening Track Frame -->
+    <section class="ts-track" aria-labelledby="hero-title">
+      <nav class="menu" data-ts-menu aria-label="Primary">
+        <a href="index.html" rel="home" class="brand-mark">
+          <img src="assets/icon.png" alt="" width="32" height="32">
+          <span>Defocus</span>
+        </a>
+        <a href="#features">Features</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html" data-ts-keep>Terms</a>
+      </nav>
+
+      <h1 id="hero-title" class="title">Block the scroll. Keep your day.</h1>
+
+      <p class="context">
+        Defocus closes social feeds, shopping apps, games, and websites on iPhone and Android. Everything runs locally on your phone with no account required.
+      </p>
+
+      <div class="work">
+        <div class="hero-stage" role="region" aria-label="Interactive daily focus timeline preview">
+          <div class="stage-readout">
+            <div class="stage-time-row">
+              <span id="hero-clock" class="stage-clock">14:20</span>
+              <span id="hero-state" class="stage-state" data-tone="paused">Pause check</span>
+            </div>
+            <p id="hero-rule" class="stage-rule-name">Daily Open Cap (2 of 3 left)</p>
+            <p id="hero-desc" class="stage-rule-desc">
+              Before opening a shopping app, Defocus inserts a 12-second pause so you decide intentionally.
+            </p>
+            <div class="stage-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Sample day blocks</span>
+                <span id="hero-blocked" class="metric-val">27 attempts</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Time reclaimed</span>
+                <span id="hero-reclaimed" class="metric-val">2h 14m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="shield-card" aria-live="polite">
+            <div class="shield-app-bar">
+              <span><span class="shield-dot"></span>Defocus Shield</span>
+              <span id="shield-app">Shopping Apps</span>
+            </div>
+            <div class="shield-copy">
+              <h3 id="shield-title">Do you need this now?</h3>
+              <p id="shield-sub">Opening this app uses up one of today's 3 opens. Wait 12s to continue.</p>
+            </div>
+            <div class="shield-actions">
+              <div id="shield-primary" class="shield-btn-primary">Not now</div>
+              <div id="shield-secondary" class="shield-btn-ghost">Wait 12s to open</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action">
+        <a href="#get-defocus" class="ts-button">Get Defocus</a>
+        <p class="action-note">iOS (Screen Time) &amp; Android. No account or cloud sync needed.</p>
+      </div>
+
+      <div class="other">
+        <div class="scrub-controls">
+          <button id="hero-play" type="button" class="scrub-play" aria-pressed="false">Play day</button>
+          <div class="scrub-range-wrap">
+            <input id="hero-scrubber" type="range" min="0" max="3" step="1" value="2" aria-label="Scrub through sample day">
+            <div class="scrub-ticks">
+              <span>08:30 Schedule</span>
+              <span>12:15 Earned steps</span>
+              <span>14:20 Pause check</span>
+              <span>19:45 Evening lock</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ts-flow">
+      <!-- 2. Scope -->
+      <section id="features" class="piece-2" aria-labelledby="scope-heading">
+        <h2 id="scope-heading" class="heading">Pick what breaks your focus, and how it opens again.</h2>
+        <p class="context">
+          Most blockers only offer a simple on-off switch. Defocus lets you combine schedules, daily time or open limits, place-based locks, step-earned passes, and a calm pause screen before any distraction opens.
+        </p>
+      </section>
+
+      <!-- 3. Try it (Interactive rule builder) -->
+      <section class="piece-3" aria-labelledby="try-heading">
+        <h2 id="try-heading" class="heading">Test a block rule</h2>
+        <div class="work">
+          <div class="sim-panel">
+            <div class="sim-preview-header">
+              <strong id="sim-cat-label">Social &amp; Short Video</strong>
+              <span id="sim-saved" class="sim-badge">~1h 45m / day</span>
+            </div>
+            <div id="sim-apps" class="sim-apps" aria-live="polite"></div>
+            <div class="sim-result-box">
+              <strong id="sim-unlock-title">15-second pause + urge log</strong>
+              <span id="sim-unlock-desc">Wait 15 seconds and name your urge before a pass opens.</span>
+            </div>
+          </div>
+        </div>
+        <div class="action">
+          <div class="sim-controls">
+            <div>
+              <p class="control-group-label">1. Choose what to block</p>
+              <div class="choice-row" role="group" aria-label="Category to block">
+                <button type="button" class="choice-btn" data-sim-cat="social" aria-pressed="true">Social &amp; Reels</button>
+                <button type="button" class="choice-btn" data-sim-cat="shopping" aria-pressed="false">Shopping</button>
+                <button type="button" class="choice-btn" data-sim-cat="games" aria-pressed="false">Games</button>
+                <button type="button" class="choice-btn" data-sim-cat="allowonly" aria-pressed="false">Allow-only</button>
+              </div>
+            </div>
+            <div>
+              <p class="control-group-label">2. Choose how it unlocks</p>
+              <div class="choice-row" role="group" aria-label="Unlock method">
+                <button type="button" class="choice-btn" data-sim-unlock="pause" aria-pressed="true">Pause timer</button>
+                <button type="button" class="choice-btn" data-sim-unlock="earn" aria-pressed="false">Earn by walking</button>
+                <button type="button" class="choice-btn" data-sim-unlock="partner" aria-pressed="false">Partner code</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Evidence (What Defocus blocks) -->
+      <section class="piece-4" aria-labelledby="records-heading">
+        <div class="records">
+          <div class="records-card">
+            <div class="records-head">
+              <h2 id="records-heading">What Defocus blocks across your phone</h2>
+              <p>Block entire app categories, specific short-form feeds, or custom websites and subdomains.</p>
+            </div>
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>Target</th>
+                  <th>Examples</th>
+                  <th>Supported rule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Short-form feeds</strong></td>
+                  <td>Instagram Reels, YouTube Shorts, Facebook Reels, Snapchat Spotlight</td>
+                  <td>Feed-level blocking without locking messaging</td>
+                </tr>
+                <tr>
+                  <td><strong>Social &amp; video apps</strong></td>
+                  <td>Social networks, streaming video, community forums</td>
+                  <td>Schedules, daily limits, open caps, urge pause</td>
+                </tr>
+                <tr>
+                  <td><strong>Shopping &amp; deals</strong></td>
+                  <td>Retail apps, marketplaces, flash-sale browsers</td>
+                  <td>Open caps, wait timers, strict evening lock</td>
+                </tr>
+                <tr>
+                  <td><strong>Mobile games</strong></td>
+                  <td>Individual games or the full Games category</td>
+                  <td>Earn-to-play via steps or focus sessions</td>
+                </tr>
+                <tr>
+                  <td><strong>Websites &amp; subdomains</strong></td>
+                  <td>Custom domains (e.g., reddit.com and all subdomains)</td>
+                  <td>Blocked inside Chrome and common mobile browsers</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Exception / Accountability Partner -->
+      <section class="piece-5" aria-labelledby="partner-heading">
+        <div class="other">
+          <h2 id="partner-heading" class="heading">Accountability without a server</h2>
+        </div>
+        <p class="context">
+          Pair with a trusted friend using offline X25519 key exchange. When you want to open a locked block, your phone shows a 6-digit request number. Your partner sees only the number—never your apps, block names, or usage history.
+        </p>
+        <div class="work">
+          <div class="panel-card">
+            <h3>How a partner unlock works</h3>
+            <div class="partner-flow" style="margin-top: 1rem;">
+              <div class="partner-step">
+                <strong>1. Pair once</strong>
+                <span>Exchange invitation &amp; answer text in any chat app. Both phones derive the same local secret.</span>
+              </div>
+              <div class="partner-step">
+                <strong>2. Request number</strong>
+                <span>Need an exception? Your phone generates a one-time 6-digit request number.</span>
+                <span class="code-pill" aria-label="Sample request number">482 910</span>
+              </div>
+              <div class="partner-step">
+                <strong>3. Enter partner code</strong>
+                <span>Your partner types the request into Defocus on their phone and reads back the 6-digit unlock code.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Alternative / Cross-device QR Transfer & Earn Time -->
+      <section class="piece-6" aria-labelledby="transfer-heading">
+        <div class="work">
+          <div class="panel-card">
+            <h3 id="transfer-heading">Offline QR transfer between devices</h3>
+            <p>
+              Moving from iPhone to Android, or setting up an iPad? Defocus splits your blocks, schedules, limits, and websites into looping QR codes so another device can scan and import them completely offline.
+            </p>
+          </div>
+        </div>
+        <p class="context">
+          Blocks, schedules, websites, strict mode settings, and your accountability partner copy over cleanly—while device-specific app picks stay tailored to each phone.
+        </p>
+        <div class="other">
+          <div class="panel-card">
+            <h3>Earn screen time with movement or focus</h3>
+            <p>
+              Connect Apple Health or Android Health Connect step counts, run a focus timer, or tap an NFC tag to unlock a set break—turning mindless opening into an intentional reward.
+            </p>
+          </div>
+        </div>
+        <p class="second">
+          Optional NFC tags and place-based rules let you lock distracting apps at your desk or unlock them only after a walk.
+        </p>
+      </section>
+
+      <!-- 7. Consequence / Privacy & Permissions -->
+      <section class="piece-7" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading" class="heading">Built local-first. Nothing you do in other apps leaves your phone.</h2>
+        <div class="work">
+          <div class="perm-grid">
+            <div class="perm-item">
+              <h3>On-device storage only</h3>
+              <p>Your blocks, urge logs, milestones, and partner keys stay in local SQLite storage on your device. There is no Defocus user account or cloud database.</p>
+            </div>
+            <div class="perm-item">
+              <h3>System-level blocking</h3>
+              <p>Uses Apple Screen Time (Family Controls) on iOS and Usage Access + Display Over Other Apps on Android—never a remote VPN proxy.</p>
+            </div>
+            <div class="perm-item">
+              <h3>No ad tracking</h3>
+              <p>Advertising ID permissions are explicitly disabled. Read our full <a href="privacy.html">Privacy Policy</a> for every permission explained in plain language.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Continue / Download CTA -->
+      <section id="get-defocus" class="piece-8" aria-labelledby="cta-heading">
+        <div class="action">
+          <div class="cta-actions">
+            <a href="support.html#install" class="ts-button">Download for iOS &amp; Android</a>
+            <a href="support.html" class="ts-button ts-button--secondary">Read setup guide</a>
+          </div>
+        </div>
+        <div class="context">
+          <h2 id="cta-heading" style="font-size: 1.5rem; margin: 0 0 0.4rem;">Ready to take back your attention?</h2>
+          <p style="margin: 0; color: var(--ink-2);">
+            Available for iOS and Android in English and Hindi. Need help setting up Screen Time or Android Usage Access? Visit the <a href="support.html">Support Center</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Defocus. Local-first app blocker for iOS and Android.</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
