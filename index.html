@@ -3,298 +3,361 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Defocus — Block distracting apps and reclaim your focus</title>
-  <meta name="description" content="Defocus helps you stay focused on iOS and Android by blocking social media, shopping apps, games, and distracting websites. No account, and your blocks and stats stay on your device.">
+  <title>Defocus: Block apps, grow a friend</title>
+  <meta name="description" content="Defocus blocks the apps and websites that eat your day on iPhone and Android, and a small green mascot grows each time you say no. No login. Your blocks and stats stay on your phone.">
+  <meta name="theme-color" content="#FFC93C">
+  <link rel="canonical" href="https://defocus.dsahathemes.in/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Defocus: Block apps, grow a friend">
+  <meta property="og:description" content="Say no to a distracting app, and your mascot grows. Coming soon to iPhone and Android.">
+  <meta property="og:url" content="https://defocus.dsahathemes.in/">
+  <meta property="og:image" content="https://defocus.dsahathemes.in/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="menu.css">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="mascot-art.js">
   <link rel="stylesheet" href="styles.css">
-  <script defer src="menu.js"></script>
-  <script defer src="app.js"></script>
+  <script type="module" src="mascot.js"></script>
+  <script type="module" src="home.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <!-- Icons from Lucide, lucide.dev, ISC License -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+    <symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+    <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></symbol>
+    <symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057"/><path d="M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-gamepad-2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></symbol>
+    <symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></symbol>
+    <symbol id="i-square-play" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/></symbol>
+  </svg>
 
-  <main>
-    <!-- 1. Opening Track Frame -->
-    <section class="ts-track" aria-labelledby="hero-title">
-      <nav class="menu" data-ts-menu aria-label="Primary">
-        <a href="index.html" rel="home" class="brand-mark">
-          <img src="assets/icon.png" alt="" width="32" height="32">
-          <span>Defocus</span>
-        </a>
-        <a href="#features">Features</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html" data-ts-keep>Terms</a>
-      </nav>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Primary">
+      <a href="index.html" rel="home" class="brand" aria-current="page">
+        <img src="assets/icon.png" alt="" width="40" height="40">
+        <span>Defocus</span>
+      </a>
+      <a href="#features">Features</a>
+      <a href="#pro">Pro</a>
+      <a href="support.html">Support</a>
+      <button type="button" class="round" data-motion-switch hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+        <span class="visually-hidden">Pause the animations</span>
+      </button>
+    </nav>
+  </header>
 
-      <h1 id="hero-title" class="title">Block the scroll. Keep your day.</h1>
-
-      <p class="context">
-        Defocus closes social media, shopping apps, games, and websites on iPhone and Android. Blocking runs on your phone, with no account required.
-      </p>
-
-      <div class="work">
-        <div class="hero-stage" role="region" aria-label="Interactive daily focus timeline preview">
-          <div class="stage-readout">
-            <div class="stage-time-row">
-              <span id="hero-clock" class="stage-clock">14:20</span>
-              <span id="hero-state" class="stage-state" data-tone="paused">Pause check</span>
-            </div>
-            <p id="hero-rule" class="stage-rule-name">Daily Open Cap (2 of 3 left)</p>
-            <p id="hero-desc" class="stage-rule-desc">
-              Before opening a shopping app, Defocus inserts a 12-second pause so you decide intentionally.
-            </p>
-            <div class="stage-metrics">
-              <div class="metric-box">
-                <span class="metric-label">Sample day blocks</span>
-                <span id="hero-blocked" class="metric-val">27 attempts</span>
-              </div>
-              <div class="metric-box">
-                <span class="metric-label">Time reclaimed</span>
-                <span id="hero-reclaimed" class="metric-val">2h 14m</span>
-              </div>
-            </div>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="sparkles" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="#fff">
+          <path d="M0-12C1.2-3.6 3.6-1.2 12 0C3.6 1.2 1.2 3.6 0 12C-1.2 3.6-3.6 1.2-12 0C-3.6-1.2-1.2-3.6 0-12Z" transform="translate(722 236) scale(2)"/>
+          <path d="M0-12C1.2-3.6 3.6-1.2 12 0C3.6 1.2 1.2 3.6 0 12C-1.2 3.6-3.6 1.2-12 0C-3.6-1.2-1.2-3.6 0-12Z" transform="translate(1372 380) scale(1.7)"/>
+          <path d="M0-12C1.2-3.6 3.6-1.2 12 0C3.6 1.2 1.2 3.6 0 12C-1.2 3.6-3.6 1.2-12 0C-3.6-1.2-1.2-3.6 0-12Z" transform="translate(790 640) scale(1.1)"/>
+          <circle cx="1330" cy="190" r="7"/>
+        </g>
+      </svg>
+      <div class="wrap hero-grid">
+        <div class="hero-words">
+          <h1 id="hero-title">Block apps,<br>grow a friend</h1>
+          <p class="lead">Defocus closes the apps and websites that eat your day. Each time you say no, your mascot grows.</p>
+          <div class="actions">
+            <a class="button button--next" href="#pause"><span>Try a pause</span><i><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></a>
+            <a class="button button--second" href="#features">See what it blocks</a>
           </div>
-
-          <div class="shield-card" aria-live="polite">
-            <div class="shield-app-bar">
-              <span><span class="shield-dot"></span>Defocus Shield</span>
-              <span id="shield-app">Shopping Apps</span>
-            </div>
-            <div class="shield-copy">
-              <h3 id="shield-title">Do you need this now?</h3>
-              <p id="shield-sub">Opening this app uses up one of today's 3 opens. Wait 12s to continue.</p>
-            </div>
-            <div class="shield-actions">
-              <div id="shield-primary" class="shield-btn-primary">Not now</div>
-              <div id="shield-secondary" class="shield-btn-ghost">Wait 12s to open</div>
-            </div>
+          <p class="soon"><strong>Coming soon to iPhone and Android.</strong> Free for three blocks, with no login.</p>
+        </div>
+        <div class="hero-phone">
+          <div class="phone">
+            <img src="assets/app/home.webp" width="720" height="1467" alt="The Home screen of Defocus: a Focus with me button, 25 minutes focused today, 6 apps resisted and 45 minutes to spend." fetchpriority="high">
           </div>
+          <button type="button" class="hero-friend" data-hero-friend aria-describedby="hero-says">
+            <span class="visually-hidden">Tap the mascot</span>
+            <span class="mascot" data-mood="waving" data-stage="flower"></span>
+          </button>
+          <p class="bubble" id="hero-says" aria-live="polite">Hi, I'm Milo! Shall we try our first focus?</p>
         </div>
       </div>
+      <svg class="wave" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C60 0 120 2 190 12S330 26 390 8V31H0Z"/></svg>
+    </section>
 
-      <div class="action">
-        <a href="#get-defocus" class="ts-button">Get Defocus</a>
-        <p class="action-note">iOS (Screen Time) &amp; Android. No account or cloud sync needed.</p>
-      </div>
-
-      <div class="other">
-        <div class="scrub-controls">
-          <button id="hero-play" type="button" class="scrub-play" aria-pressed="false">Play day</button>
-          <div class="scrub-range-wrap">
-            <input id="hero-scrubber" type="range" min="0" max="3" step="1" value="2" aria-label="Scrub through sample day">
-            <div class="scrub-ticks">
-              <span>08:30 Schedule</span>
-              <span>12:15 Earned steps</span>
-              <span>14:20 Pause check</span>
-              <span>19:45 Evening lock</span>
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="heading">
+          <h2 id="features-title">Pick what to block, and when</h2>
+          <p class="lead">Block apps one by one or by category, block websites, or close everything except the few apps you allow.</p>
+        </div>
+        <div class="tiles">
+          <article class="tile tile--wide pond">
+            <div class="tile-words">
+              <h3>Set it once for work and sleep</h3>
+              <p>Blocks turn on by themselves, on the days and times you pick, or when you arrive at a place such as your library.</p>
             </div>
-          </div>
+            <div class="phone"><img src="assets/app/blocks.webp" width="720" height="1467" loading="lazy" alt="The Blocks screen: a Work block on weekdays from 9 to 5 and a daily limit of 30 minutes, both switched on."></div>
+          </article>
+          <article class="tile sky">
+            <div class="tile-words">
+              <h3>Give apps a daily limit</h3>
+              <p>When the time is used up, they lock until midnight. You can count opens instead.</p>
+            </div>
+            <div class="phone"><img src="assets/app/daily-limit.webp" width="720" height="1413" loading="lazy" alt="Setting up a daily time limit of 30 minutes for social, video and game apps."></div>
+          </article>
+          <article class="tile honey">
+            <div class="tile-words">
+              <h3>Stop the feed, keep the chats</h3>
+              <p>On Android, block only Reels, Shorts or Spotlight. Messages and search keep working. On iPhone, block the whole app.</p>
+            </div>
+            <div class="phone"><img src="assets/app/feeds.webp" width="720" height="1155" loading="lazy" alt="Choosing feeds to block on Android: Instagram Reels and YouTube Shorts are on, Facebook Reels and Snapchat Spotlight are off."></div>
+          </article>
+          <article class="tile tile--wide tile--list leaf">
+            <div class="tile-words">
+              <h3>Decide how hard it is to open an app again</h3>
+              <p>Strict mode locks a block until its time is over. Emergency unlocks are there for when you really need your phone.</p>
+            </div>
+            <ul class="steps">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-timer"/></svg>Wait</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg>Breathe</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>Read a quote</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Type a sentence</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-calculator"/></svg>Solve maths</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-scan-line"/></svg>Scan a code</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-nfc"/></svg>Tap an NFC tag</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-footprints"/></svg>Earn the time first</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-handshake"/></svg>Ask a friend for a code</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Strict mode</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <div class="ts-flow">
-      <!-- 2. Scope -->
-      <section id="features" class="piece-2" aria-labelledby="scope-heading">
-        <h2 id="scope-heading" class="heading">Pick what breaks your focus, and how it opens again.</h2>
-        <p class="context">
-          Most blockers only offer a simple on-off switch. Defocus lets you combine schedules, daily time or open limits, place-based locks, step-earned passes, and a calm pause screen before any distraction opens.
-        </p>
-      </section>
+    <section id="pause" class="pause coral" aria-labelledby="pause-title">
+      <svg class="wave wave--top" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0-1H390V18C330 30 270 28 200 18S60 4 0 22Z"/></svg>
+      <div class="wrap pause-grid">
+        <div class="pause-words">
+          <h2 id="pause-title">Take a breath before you open it</h2>
+          <p class="lead">When you reach for a blocked app, your mascot breathes with you and asks one question: do you still want to open it?</p>
+          <p class="lead">Try it. Tap an app on this phone.</p>
+        </div>
+        <div class="phone demo" data-demo="start">
+          <div class="demo-screen demo-start">
+            <p class="demo-time">10:20</p>
+            <p class="demo-ask">What do you open?</p>
+            <div class="demo-apps">
+              <button type="button" data-open="Social"><i style="--app:#E0557F"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></i>Social</button>
+              <button type="button" data-open="Videos"><i style="--app:#E0643A"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></i>Videos</button>
+              <button type="button" data-open="Games"><i style="--app:#2E9E6B"><svg class="icon" aria-hidden="true"><use href="#i-gamepad-2"/></svg></i>Games</button>
+              <button type="button" data-open="News"><i style="--app:#3F72C4"><svg class="icon" aria-hidden="true"><use href="#i-newspaper"/></svg></i>News</button>
+            </div>
+          </div>
+          <div class="demo-screen demo-after">
+            <div class="demo-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <svg class="demo-hill" viewBox="0 0 390 190" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="195" cy="190" rx="360" ry="190"/></svg>
+            <div class="mascot" data-mood="calm" data-stage="flower" data-demo-friend></div>
+            <div class="demo-words" aria-live="polite">
+              <p class="demo-title" data-demo-title tabindex="-1">Breathe in</p>
+              <p data-demo-text>Do you still want to open it?</p>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="button" data-demo-stay>Stay focused</button>
+              <button type="button" class="button button--quiet" data-demo-wait>Open in 00:07</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C60 0 120 2 190 12S330 26 390 8V31H0Z"/></svg>
+    </section>
 
-      <!-- 3. Try it (Interactive rule builder) -->
-      <section class="piece-3" aria-labelledby="try-heading">
-        <h2 id="try-heading" class="heading">Test a block rule</h2>
-        <div class="work">
-          <div class="sim-panel">
-            <div class="sim-preview-header">
-              <strong id="sim-cat-label">Social &amp; Short Video</strong>
-              <span id="sim-saved" class="sim-badge">~1h 45m / day</span>
-            </div>
-            <div id="sim-apps" class="sim-apps" aria-live="polite"></div>
-            <div class="sim-result-box">
-              <strong id="sim-unlock-title">15-second pause + urge log</strong>
-              <span id="sim-unlock-desc">Wait 15 seconds and name your urge before a pass opens.</span>
-            </div>
-          </div>
+    <section class="section" aria-labelledby="focus-title">
+      <div class="wrap">
+        <div class="heading">
+          <h2 id="focus-title">Put the phone down together</h2>
+          <p class="lead">You never do it alone. Your mascot reads while you focus and walks when you walk.</p>
         </div>
-        <div class="action">
-          <div class="sim-controls">
-            <div>
-              <p class="control-group-label">1. Choose what to block</p>
-              <div class="choice-row" role="group" aria-label="Category to block">
-                <button type="button" class="choice-btn" data-sim-cat="social" aria-pressed="true">Social &amp; Reels</button>
-                <button type="button" class="choice-btn" data-sim-cat="shopping" aria-pressed="false">Shopping</button>
-                <button type="button" class="choice-btn" data-sim-cat="games" aria-pressed="false">Games</button>
-                <button type="button" class="choice-btn" data-sim-cat="allowonly" aria-pressed="false">Allow-only</button>
-              </div>
+        <div class="pair">
+          <article class="panel night">
+            <div class="panel-words">
+              <h3>Focus together</h3>
+              <p>Pick a time. Your apps stay closed and your mascot reads until it ends.</p>
             </div>
-            <div>
-              <p class="control-group-label">2. Choose how it unlocks</p>
-              <div class="choice-row" role="group" aria-label="Unlock method">
-                <button type="button" class="choice-btn" data-sim-unlock="pause" aria-pressed="true">Pause timer</button>
-                <button type="button" class="choice-btn" data-sim-unlock="earn" aria-pressed="false">Earn by walking</button>
-                <button type="button" class="choice-btn" data-sim-unlock="partner" aria-pressed="false">Partner code</button>
-              </div>
+            <div class="phone"><img src="assets/app/focus.webp" width="720" height="1467" loading="lazy" alt="A focus session with 15:43 left. The mascot reads a book inside a ring of leaves that grows with the time."></div>
+          </article>
+          <article class="panel honey">
+            <div class="panel-words">
+              <h3>Earn your screen time</h3>
+              <p>Walk, read or study to add minutes. At the normal rate, 100 steps earn one.</p>
             </div>
-          </div>
+            <div class="phone phone--scrolled"><img src="assets/app/earn.webp" width="720" height="1467" loading="lazy" alt="Earned time: 45 minutes ready to spend, from 3,929 steps today and from reading."></div>
+            <svg class="panel-hill" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C90 4 230-6 390 22V60H0Z"/></svg>
+            <div class="mascot panel-friend" data-mood="walking" data-stage="flower" data-wear="headphones" aria-hidden="true"></div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 4. Evidence (What Defocus blocks) -->
-      <section class="piece-4" aria-labelledby="records-heading">
-        <div class="records">
-          <div class="records-card">
-            <div class="records-head">
-              <h2 id="records-heading">What Defocus blocks across your phone</h2>
-              <p>Block entire app categories, custom websites and subdomains, or, on Android, only the short-form feeds.</p>
-            </div>
-            <table class="records-table">
-              <thead>
-                <tr>
-                  <th>Target</th>
-                  <th>Examples</th>
-                  <th>Supported rule</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Short-form feeds</strong> (Android only)</td>
-                  <td>Instagram Reels, YouTube Shorts, Facebook Reels, Snapchat Spotlight</td>
-                  <td>Feed-level blocking without locking messaging. On iPhone, you block the whole app.</td>
-                </tr>
-                <tr>
-                  <td><strong>Social &amp; video apps</strong></td>
-                  <td>Social networks, streaming video, community forums</td>
-                  <td>Schedules, daily limits, open caps, urge pause</td>
-                </tr>
-                <tr>
-                  <td><strong>Shopping &amp; deals</strong></td>
-                  <td>Retail apps, marketplaces, flash-sale browsers</td>
-                  <td>Open caps, wait timers, strict evening lock</td>
-                </tr>
-                <tr>
-                  <td><strong>Mobile games</strong></td>
-                  <td>Individual games or the full Games category</td>
-                  <td>Earn-to-play via steps or focus sessions</td>
-                </tr>
-                <tr>
-                  <td><strong>Websites &amp; subdomains</strong></td>
-                  <td>Custom domains (e.g., reddit.com and all subdomains)</td>
-                  <td>Blocked through Screen Time on iPhone, and in Chrome and other common browsers on Android</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+    <section class="section grow" aria-labelledby="grow-title">
+      <div class="wrap grow-grid">
+        <div class="postcard" data-postcard style="background-image:url(assets/places/meadow.svg)">
+          <div class="mascot" data-mood="idle" data-stage="flower" data-wear="scarf" data-grow-friend role="img" aria-label="The mascot with a flower on its head, wearing a scarf"></div>
         </div>
-      </section>
+        <div class="grow-words">
+          <h2 id="grow-title">It grows when you say no.<br>It never shrinks.</h2>
+          <p class="lead">A minute of focus is worth one point, and saying no to an app is worth three. A bad day costs you nothing.</p>
+          <fieldset class="picker" data-pick="stage">
+            <legend>Growth</legend>
+            <div class="chips">
+              <label><input type="radio" name="stage" value="sprout"><span>Sprout</span></label>
+              <label><input type="radio" name="stage" value="seedling"><span>Seedling</span></label>
+              <label><input type="radio" name="stage" value="bud"><span>Bud</span></label>
+              <label><input type="radio" name="stage" value="flower" checked><span>Flower</span></label>
+              <label><input type="radio" name="stage" value="sapling"><span>Little tree</span></label>
+              <label><input type="radio" name="stage" value="tree"><span>Tree</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="picker" data-pick="wear">
+            <legend>Outfit</legend>
+            <div class="chips">
+              <label><input type="radio" name="wear" value="scarf" checked><span>Scarf</span></label>
+              <label><input type="radio" name="wear" value="headphones"><span>Headphones</span></label>
+              <label><input type="radio" name="wear" value="glasses"><span>Glasses</span></label>
+              <label><input type="radio" name="wear" value="beanie"><span>Beanie</span></label>
+              <label><input type="radio" name="wear" value="crown"><span>Crown</span></label>
+              <label><input type="radio" name="wear" value="ears"><span>Fox ears</span></label>
+              <label><input type="radio" name="wear" value="wizard"><span>Wizard hat</span></label>
+              <label><input type="radio" name="wear" value=""><span>None</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="picker" data-pick="place">
+            <legend>Place</legend>
+            <div class="chips">
+              <label><input type="radio" name="place" value="meadow" checked><span>Meadow</span></label>
+              <label><input type="radio" name="place" value="beach"><span>Beach</span></label>
+              <label><input type="radio" name="place" value="mountains"><span>Mountains</span></label>
+              <label><input type="radio" name="place" value="library"><span>Library</span></label>
+              <label><input type="radio" name="place" value="autumn"><span>Autumn woods</span></label>
+              <label><input type="radio" name="place" value="reef"><span>Coral reef</span></label>
+              <label><input type="radio" name="place" value="space"><span>Outer space</span></label>
+            </div>
+          </fieldset>
+          <p class="small">In the app, some outfits and places open at milestones and others come with Pro.</p>
+        </div>
+      </div>
+    </section>
 
-      <!-- 5. Exception / Accountability Partner -->
-      <section class="piece-5" aria-labelledby="partner-heading">
-        <div class="other">
-          <h2 id="partner-heading" class="heading">Accountability without a server</h2>
+    <section id="privacy" class="section sand" aria-labelledby="privacy-title">
+      <div class="wrap private-grid">
+        <div class="phone"><img src="assets/app/stats.webp" width="720" height="1467" loading="lazy" alt="The Stats screen: 7 hours 35 minutes of focus and protected time this week, 70 apps resisted and 7 sessions."></div>
+        <div>
+          <h2 id="privacy-title">Your blocks and stats stay on your phone</h2>
+          <ul class="facts">
+            <li>
+              <i class="sky"><svg class="icon" aria-hidden="true"><use href="#i-cloud-off"/></svg></i>
+              <div><h3>No login, no cloud</h3><p>Your blocks, places, steps and stats are saved only on your phone. There is no Defocus account to make.</p></div>
+            </li>
+            <li>
+              <i class="pond"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg></i>
+              <div><h3>Blocking by your phone, not a VPN</h3><p>Defocus uses Apple's Screen Time on iPhone. On Android it uses Usage access and Display over other apps, and optional Accessibility access for feeds and websites.</p></div>
+            </li>
+            <li>
+              <i class="coral"><svg class="icon" aria-hidden="true"><use href="#i-handshake"/></svg></i>
+              <div><h3>Friends see a number, nothing else</h3><p>A friend you trust can hold the code to your blocks. They never see what you block.</p></div>
+            </li>
+            <li>
+              <i class="honey"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg></i>
+              <div><h3>Small ads, not based on you</h3><p>The free plan shows a small Google ad on Home, Blocks, and Stats, from your second day on. It isn't based on your interests, and Defocus never uses your advertising ID. Pro removes ads. Our <a href="privacy.html">Privacy Policy</a> lists what each service we use receives.</p></div>
+            </li>
+          </ul>
         </div>
-        <p class="context">
-          Pair with a trusted friend using offline X25519 key exchange. When you want to open a locked block, your phone shows a 6-digit request number. Your partner sees only the number—never your apps, block names, or usage history.
-        </p>
-        <div class="work">
-          <div class="panel-card">
-            <h3>How a partner unlock works</h3>
-            <div class="partner-flow" style="margin-top: 1rem;">
-              <div class="partner-step">
-                <strong>1. Pair once</strong>
-                <span>Exchange invitation &amp; answer text in any chat app. Both phones derive the same local secret.</span>
-              </div>
-              <div class="partner-step">
-                <strong>2. Request number</strong>
-                <span>Need an exception? Your phone generates a one-time 6-digit request number.</span>
-                <span class="code-pill" aria-label="Sample request number">482 910</span>
-              </div>
-              <div class="partner-step">
-                <strong>3. Enter partner code</strong>
-                <span>Your partner types the request into Defocus on their phone and reads back the 6-digit unlock code.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 6. Alternative / Cross-device QR Transfer & Earn Time -->
-      <section class="piece-6" aria-labelledby="transfer-heading">
-        <div class="work">
-          <div class="panel-card">
-            <h3 id="transfer-heading">Offline QR transfer between devices</h3>
-            <p>
-              Moving from iPhone to Android, or setting up an iPad? Defocus splits your blocks, schedules, limits, and websites into looping QR codes so another device can scan and import them completely offline.
-            </p>
-          </div>
+    <section id="pro" class="section" aria-labelledby="pro-title">
+      <div class="wrap">
+        <div class="heading">
+          <h2 id="pro-title">Start free, go Pro when three blocks aren't enough</h2>
         </div>
-        <p class="context">
-          Blocks, schedules, websites, strict mode settings, and your accountability partner copy over cleanly—while device-specific app picks stay tailored to each phone.
-        </p>
-        <div class="other">
-          <div class="panel-card">
-            <h3>Earn screen time with movement or focus</h3>
-            <p>
-              Connect Apple Health or Android Health Connect step counts, run a focus timer, or tap an NFC tag to unlock a set break—turning mindless opening into an intentional reward.
-            </p>
-          </div>
+        <div class="plans">
+          <article class="plan">
+            <h3>Free</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Three blocks of any kind</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Strict mode</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Focus sessions and the gambling block, which don't count towards the three</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Stats for the last 7 days</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Outfits and places from milestones</li>
+            </ul>
+          </article>
+          <article class="plan honey">
+            <h3>Pro</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Unlimited blocks</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Month and all-time stats</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Saved focus setups for work and study</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>More outfits and places for your mascot</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No ads</li>
+            </ul>
+            <p>Pay yearly with a 7-day free trial, monthly, or once. The app shows the price for your country before you pay.</p>
+          </article>
         </div>
-        <p class="second">
-          Optional NFC tags and place-based rules let you lock distracting apps at your desk or unlock them only after a walk.
-        </p>
-      </section>
+      </div>
+    </section>
 
-      <!-- 7. Consequence / Privacy & Permissions -->
-      <section class="piece-7" aria-labelledby="privacy-heading">
-        <h2 id="privacy-heading" class="heading">Built local-first. Nothing you do in other apps leaves your phone.</h2>
-        <div class="work">
-          <div class="perm-grid">
-            <div class="perm-item">
-              <h3>On-device storage only</h3>
-              <p>Your blocks, urge logs, milestones, and partner keys stay in local SQLite storage on your device. There is no Defocus user account or cloud database.</p>
-            </div>
-            <div class="perm-item">
-              <h3>System-level blocking</h3>
-              <p>Uses Apple Screen Time (Family Controls) on iOS, and Usage Access + Display Over Other Apps on Android, with optional accessibility access for feeds and websites. Never a remote VPN proxy.</p>
-            </div>
-            <div class="perm-item">
-              <h3>Small ads, not based on you</h3>
-              <p>The free plan shows one small Google ad at the end of Home and Stats. It isn't based on your interests, and Defocus never uses your advertising ID. Pro removes ads. Our <a href="privacy.html">Privacy Policy</a> lists what each service we use receives.</p>
-            </div>
-          </div>
+    <section id="get-defocus" class="end" aria-labelledby="end-title">
+      <svg class="wave wave--top" viewBox="0 0 390 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0-1H390V18C330 30 270 28 200 18S60 4 0 22Z"/></svg>
+      <svg class="sparkles" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="#ffe9a8">
+          <path d="M0-12C1.2-3.6 3.6-1.2 12 0C3.6 1.2 1.2 3.6 0 12C-1.2 3.6-3.6 1.2-12 0C-3.6-1.2-1.2-3.6 0-12Z" transform="translate(250 250) scale(1.5)"/>
+          <path d="M0-12C1.2-3.6 3.6-1.2 12 0C3.6 1.2 1.2 3.6 0 12C-1.2 3.6-3.6 1.2-12 0C-3.6-1.2-1.2-3.6 0-12Z" transform="translate(1190 210) scale(1.8)"/>
+          <path d="M0-12C1.2-3.6 3.6-1.2 12 0C3.6 1.2 1.2 3.6 0 12C-1.2 3.6-3.6 1.2-12 0C-3.6-1.2-1.2-3.6 0-12Z" transform="translate(1070 470) scale(.9)"/>
+        </g>
+        <g fill="#fff"><circle cx="160" cy="420" r="3.500"/><circle cx="380" cy="150" r="3"/><circle cx="1300" cy="400" r="3.500"/><circle cx="980" cy="130" r="3"/><circle cx="330" cy="520" r="3"/></g>
+      </svg>
+      <div class="wrap end-words">
+        <h2 id="end-title">Defocus is coming soon to iPhone and Android</h2>
+        <p class="lead">In English and Hindi, for phones and tablets.</p>
+        <div class="actions">
+          <a class="button button--cream" href="support.html#install">Read the setup guide</a>
+          <a class="button button--line" href="mailto:sahadeep125@gmail.com?subject=Defocus%20question">Email a question</a>
         </div>
-      </section>
-
-      <!-- 8. Continue / Download CTA -->
-      <section id="get-defocus" class="piece-8" aria-labelledby="cta-heading">
-        <div class="action">
-          <div class="cta-actions">
-            <a href="support.html#install" class="ts-button">Download for iOS &amp; Android</a>
-            <a href="support.html" class="ts-button ts-button--secondary">Read setup guide</a>
-          </div>
-        </div>
-        <div class="context">
-          <h2 id="cta-heading" style="font-size: 1.5rem; margin: 0 0 0.4rem;">Ready to take back your attention?</h2>
-          <p style="margin: 0; color: var(--ink-2);">
-            Available for iOS and Android in English and Hindi. Need help setting up Screen Time or Android Usage Access? Visit the <a href="support.html">Support Center</a>.
-          </p>
-        </div>
-      </section>
-    </div>
+      </div>
+      <div class="end-scene">
+        <svg class="end-hill" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="720" cy="230" rx="1060" ry="220"/></svg>
+        <p class="bubble bubble--center">Zzz… Your phone can sleep too.</p>
+        <div class="mascot" data-mood="sleeping" data-stage="tree" aria-hidden="true"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 Defocus. Local-first app blocker for iOS and Android.</span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms &amp; Conditions</a>
-      <a href="support.html">Support</a>
-    </nav>
+    <div class="wrap">
+      <span>© 2026 Defocus</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
   </footer>
-
 </body>
 </html>
